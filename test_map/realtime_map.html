@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_600ddddcef8698c126b852f2e5ca1cbe {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+<style> 
+#info_style2 {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  width: 17%;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  order-radius: 5px;
+  border: 1px solid black;
+  box-shadow: 3px 3px 4px grey;
+  background: whitesmoke;
+  background-color: lightblue
+}
+</style>
+<div class="bottomleft" id="info_style2">
+  <font size="2">
+  <p>
+      Link to full map 
+      <a href="https://daverahn.github.io/test_map/realtime_map.html" target="_blank">here.</a>
+  </p>
+  </font>
+</div>
+    
+            <div class="folium-map" id="map_600ddddcef8698c126b852f2e5ca1cbe" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_600ddddcef8698c126b852f2e5ca1cbe = L.map(
+                "map_600ddddcef8698c126b852f2e5ca1cbe",
+                {
+                    center: [39.1, -94.6],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "scrollWheelZoom": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4f134845f5890cd77d340484d9ceb23f = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4f134845f5890cd77d340484d9ceb23f.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+        
+    
+            var tile_layer_44888f343f3f4179c6286b6916c5d920 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_44888f343f3f4179c6286b6916c5d920.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+        
+    
+            var tile_layer_b92b3aeb7ceebb3973ac41a471dd920d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var feature_group_dfd58c17172ff0046af7cafa110b3a67 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_67c46588d22aafe342ba2c9b7c811849 = L.circleMarker(
+                [39.05888083354871, -94.68395113063899],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_615aab4a26c543cf9d9cba0fdc0698d5 = L.marker(
+                [39.05888083354871, -94.68395113063899],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_02c799b5f28840e41d04fe46f22fe152 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e09\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_df260337d5cfcf1ec5274ae79a4fa5e9 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_10661b5fed2bed9e3551c8d9edd5c31d = $(`<div id="html_10661b5fed2bed9e3551c8d9edd5c31d" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/58951.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_df260337d5cfcf1ec5274ae79a4fa5e9.setContent(html_10661b5fed2bed9e3551c8d9edd5c31d);
+            
+        
+
+        marker_615aab4a26c543cf9d9cba0fdc0698d5.bindPopup(popup_df260337d5cfcf1ec5274ae79a4fa5e9)
+        .openPopup();
+
+        
+    
+    
+                marker_615aab4a26c543cf9d9cba0fdc0698d5.setIcon(div_icon_02c799b5f28840e41d04fe46f22fe152);
+            
+    
+            var circle_marker_a0f3a26ad3436b98591cd40a7de27ac3 = L.circleMarker(
+                [39.028636, -94.620741],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_a99e5bc5a5d4f2ef32810b0fec3a332c = L.marker(
+                [39.028636, -94.620741],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_c81dccd6156a739f6181f1eac327a94d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e09\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_c28d61a3eca869f0d1ca6ce3184d6dbb = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_11c411711493510d0385fd207fa0725f = $(`<div id="html_11c411711493510d0385fd207fa0725f" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/59404.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_c28d61a3eca869f0d1ca6ce3184d6dbb.setContent(html_11c411711493510d0385fd207fa0725f);
+            
+        
+
+        marker_a99e5bc5a5d4f2ef32810b0fec3a332c.bindPopup(popup_c28d61a3eca869f0d1ca6ce3184d6dbb)
+        .openPopup();
+
+        
+    
+    
+                marker_a99e5bc5a5d4f2ef32810b0fec3a332c.setIcon(div_icon_c81dccd6156a739f6181f1eac327a94d);
+            
+    
+            var circle_marker_0b69b7a32b53c8390dce4b3ebd0b5023 = L.circleMarker(
+                [39.076614329947446, -94.6693392718277],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_bf7830ac92c4af7c39f00da922020665 = L.marker(
+                [39.076614329947446, -94.6693392718277],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_448436fde4b20c565bc036b55b22089e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e08\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_06028beda93a4f9ec618c4751f81e9d0 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_43770db86dd64ba2a38d5ba92a86956a = $(`<div id="html_43770db86dd64ba2a38d5ba92a86956a" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/59447.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_06028beda93a4f9ec618c4751f81e9d0.setContent(html_43770db86dd64ba2a38d5ba92a86956a);
+            
+        
+
+        marker_bf7830ac92c4af7c39f00da922020665.bindPopup(popup_06028beda93a4f9ec618c4751f81e9d0)
+        .openPopup();
+
+        
+    
+    
+                marker_bf7830ac92c4af7c39f00da922020665.setIcon(div_icon_448436fde4b20c565bc036b55b22089e);
+            
+    
+            var circle_marker_59dd46e4fac030c4863041a4a571724b = L.circleMarker(
+                [39.114996137764955, -94.52836921485543],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_bd1cdc3b1cf642f180be0f58486a0390 = L.marker(
+                [39.114996137764955, -94.52836921485543],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_15039552284114957a19e0bcdec3e49d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e12\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_0ae5433dfd8be533fd65b461986dcc05 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_3a07f6a1a4d4cb159fe1f20bcfa515b5 = $(`<div id="html_3a07f6a1a4d4cb159fe1f20bcfa515b5" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/59575.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_0ae5433dfd8be533fd65b461986dcc05.setContent(html_3a07f6a1a4d4cb159fe1f20bcfa515b5);
+            
+        
+
+        marker_bd1cdc3b1cf642f180be0f58486a0390.bindPopup(popup_0ae5433dfd8be533fd65b461986dcc05)
+        .openPopup();
+
+        
+    
+    
+                marker_bd1cdc3b1cf642f180be0f58486a0390.setIcon(div_icon_15039552284114957a19e0bcdec3e49d);
+            
+    
+            var circle_marker_5a8467f791e7a1fb983f388c1dfc9514 = L.circleMarker(
+                [39.05719, -94.75009],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_2b40732049e5edfcfc94b4fb1fa9b181 = L.marker(
+                [39.05719, -94.75009],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_366170a5afbd600198cdaa5f9beab157 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e04\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_56ed7be88b0645d7b942c8f75e16f79b = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_f0882585111242e9326a4d0476549f66 = $(`<div id="html_f0882585111242e9326a4d0476549f66" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/212789.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_56ed7be88b0645d7b942c8f75e16f79b.setContent(html_f0882585111242e9326a4d0476549f66);
+            
+        
+
+        marker_2b40732049e5edfcfc94b4fb1fa9b181.bindPopup(popup_56ed7be88b0645d7b942c8f75e16f79b)
+        .openPopup();
+
+        
+    
+    
+                marker_2b40732049e5edfcfc94b4fb1fa9b181.setIcon(div_icon_366170a5afbd600198cdaa5f9beab157);
+            
+    
+            var circle_marker_a9f058ba044e1ea59fcbac00b3d1f6ea = L.circleMarker(
+                [38.98043, -95.27074],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var marker_78957a1951c7ebc77441ba7a736550c6 = L.marker(
+                [38.98043, -95.27074],
+                {
+}
+            ).addTo(feature_group_dfd58c17172ff0046af7cafa110b3a67);
+        
+    
+            var div_icon_3d48a763771c4f690022bb3f24eb04b0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e08\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_2e581b6a557ef8d333daa96d5a74b2c6 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_52165bac426e97e3332d9c9aeaccd458 = $(`<div id="html_52165bac426e97e3332d9c9aeaccd458" style="width: 100.0%; height: 100.0%;">       <img src="https://daverahn.github.io/test_container/store_figs_ag/81087.png" alt="Recent" width="400" height="250" border="2">           </div>`)[0];
+                popup_2e581b6a557ef8d333daa96d5a74b2c6.setContent(html_52165bac426e97e3332d9c9aeaccd458);
+            
+        
+
+        marker_78957a1951c7ebc77441ba7a736550c6.bindPopup(popup_2e581b6a557ef8d333daa96d5a74b2c6)
+        .openPopup();
+
+        
+    
+    
+                marker_78957a1951c7ebc77441ba7a736550c6.setIcon(div_icon_3d48a763771c4f690022bb3f24eb04b0);
+            
+    
+            feature_group_dfd58c17172ff0046af7cafa110b3a67.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+        
+    
+            var feature_group_b08f573444a14a482fd260210e84ef60 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_4c06ace3a66eaf1f8b4163b56ada3258 = L.circleMarker(
+                [38.80188444444444, -94.52685222222222],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_371e6e3f1307c54531cdc91a365dc03d = L.marker(
+                [38.80188444444444, -94.52685222222222],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_59be36cca913e726de29dc96c49f6b65 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_d909c5ea2002d5f52fa384774df091f7 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_8741bd92473c7ef334b0adcc86f287b0 = $(`<div id="html_8741bd92473c7ef334b0adcc86f287b0" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/271647.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_d909c5ea2002d5f52fa384774df091f7.setContent(html_8741bd92473c7ef334b0adcc86f287b0);
+            
+        
+
+        marker_371e6e3f1307c54531cdc91a365dc03d.bindPopup(popup_d909c5ea2002d5f52fa384774df091f7)
+        .openPopup();
+
+        
+    
+    
+                marker_371e6e3f1307c54531cdc91a365dc03d.setIcon(div_icon_59be36cca913e726de29dc96c49f6b65);
+            
+    
+            var circle_marker_ce352ddbb21ef571d70f912c268c0b33 = L.circleMarker(
+                [39.00018711111111, -94.72648],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_2d1961e907736873197cd41268a546e1 = L.marker(
+                [39.00018711111111, -94.72648],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_84f2dd044e791cfe781a0542880ab8ce = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e03\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_b6d8382b3a0bafa1612144377ae5b9ae = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_39b1d4c350edec775de8f6157385f2ab = $(`<div id="html_39b1d4c350edec775de8f6157385f2ab" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/9738.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_b6d8382b3a0bafa1612144377ae5b9ae.setContent(html_39b1d4c350edec775de8f6157385f2ab);
+            
+        
+
+        marker_2d1961e907736873197cd41268a546e1.bindPopup(popup_b6d8382b3a0bafa1612144377ae5b9ae)
+        .openPopup();
+
+        
+    
+    
+                marker_2d1961e907736873197cd41268a546e1.setIcon(div_icon_84f2dd044e791cfe781a0542880ab8ce);
+            
+    
+            var circle_marker_c88ef52a4be3255897aded63ec0c03e4 = L.circleMarker(
+                [38.93456666666667, -95.23092],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_9e47340014f73ee1c6bb5320d46ceaa9 = L.marker(
+                [38.93456666666667, -95.23092],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_2cdcfa212e50e0f86b914e7bcb0bae1b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e04\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_d6901d90b52b212728ab1f4653f32c08 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_1a01195ddea7fc5b06afb3deecd22ca0 = $(`<div id="html_1a01195ddea7fc5b06afb3deecd22ca0" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/296047.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_d6901d90b52b212728ab1f4653f32c08.setContent(html_1a01195ddea7fc5b06afb3deecd22ca0);
+            
+        
+
+        marker_9e47340014f73ee1c6bb5320d46ceaa9.bindPopup(popup_d6901d90b52b212728ab1f4653f32c08)
+        .openPopup();
+
+        
+    
+    
+                marker_9e47340014f73ee1c6bb5320d46ceaa9.setIcon(div_icon_2cdcfa212e50e0f86b914e7bcb0bae1b);
+            
+    
+            var circle_marker_3559cdaaef0cab1eb7fc60743f5ac0c2 = L.circleMarker(
+                [38.897665555555555, -94.33527333333333],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ea3323ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_77b9db90457515a46b463a1c9de977e2 = L.marker(
+                [38.897665555555555, -94.33527333333333],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_22f68a23fc872658b13a7e882aad5eb2 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e139\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_0884b1e9e5388f49dcad91a97a115f3b = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_865080983d145a9be5b8e1d188d3936d = $(`<div id="html_865080983d145a9be5b8e1d188d3936d" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/296841.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_0884b1e9e5388f49dcad91a97a115f3b.setContent(html_865080983d145a9be5b8e1d188d3936d);
+            
+        
+
+        marker_77b9db90457515a46b463a1c9de977e2.bindPopup(popup_0884b1e9e5388f49dcad91a97a115f3b)
+        .openPopup();
+
+        
+    
+    
+                marker_77b9db90457515a46b463a1c9de977e2.setIcon(div_icon_22f68a23fc872658b13a7e882aad5eb2);
+            
+    
+            var circle_marker_7da3ae040d38d164ca877898c37a960f = L.circleMarker(
+                [38.90835477777778, -94.86554944444444],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_a1e2a9b3c9a2c82c809623ea62bbfa85 = L.marker(
+                [38.90835477777778, -94.86554944444444],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_0493bb86f1c76541183449782f65c092 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e03\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_32c671aa2ee015e1aba49be5dcdfc118 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_1f1d66d1752446470f65883b9829414c = $(`<div id="html_1f1d66d1752446470f65883b9829414c" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/302324.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_32c671aa2ee015e1aba49be5dcdfc118.setContent(html_1f1d66d1752446470f65883b9829414c);
+            
+        
+
+        marker_a1e2a9b3c9a2c82c809623ea62bbfa85.bindPopup(popup_32c671aa2ee015e1aba49be5dcdfc118)
+        .openPopup();
+
+        
+    
+    
+                marker_a1e2a9b3c9a2c82c809623ea62bbfa85.setIcon(div_icon_0493bb86f1c76541183449782f65c092);
+            
+    
+            var circle_marker_58835b5dd04ae053df1f68ee53337002 = L.circleMarker(
+                [39.281621333333334, -94.93607155555556],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_5dc70fef6ca52906c92c5601485b54a4 = L.marker(
+                [39.281621333333334, -94.93607155555556],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_01721c2a9ec5b8693d161574aa3bc413 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e04\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_3b78318df6ea32282a8e881433fb96b1 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_ad3aed2bcb98d52d4d3a6a9699ba1f72 = $(`<div id="html_ad3aed2bcb98d52d4d3a6a9699ba1f72" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/306390.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_3b78318df6ea32282a8e881433fb96b1.setContent(html_ad3aed2bcb98d52d4d3a6a9699ba1f72);
+            
+        
+
+        marker_5dc70fef6ca52906c92c5601485b54a4.bindPopup(popup_3b78318df6ea32282a8e881433fb96b1)
+        .openPopup();
+
+        
+    
+    
+                marker_5dc70fef6ca52906c92c5601485b54a4.setIcon(div_icon_01721c2a9ec5b8693d161574aa3bc413);
+            
+    
+            var circle_marker_32a10b2ab3ce4537b1a74cd4dd167715 = L.circleMarker(
+                [38.981266222222224, -94.59082444444445],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_c5641d90f26244eca025743acf7de207 = L.marker(
+                [38.981266222222224, -94.59082444444445],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_499a5e5d3dde2c667ee628e6d37d2905 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e00\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_9dc5b290e38e96395deea817224a379a = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_28faa4979440b86931c87ea3f6237eb9 = $(`<div id="html_28faa4979440b86931c87ea3f6237eb9" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/46469.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_9dc5b290e38e96395deea817224a379a.setContent(html_28faa4979440b86931c87ea3f6237eb9);
+            
+        
+
+        marker_c5641d90f26244eca025743acf7de207.bindPopup(popup_9dc5b290e38e96395deea817224a379a)
+        .openPopup();
+
+        
+    
+    
+                marker_c5641d90f26244eca025743acf7de207.setIcon(div_icon_499a5e5d3dde2c667ee628e6d37d2905);
+            
+    
+            var circle_marker_27dbf68ef74eb5f5df4e0b0af11aeab8 = L.circleMarker(
+                [39.07652166666667, -94.36693066666666],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_8ff0b470b15449302c87f8eb39c90394 = L.marker(
+                [39.07652166666667, -94.36693066666666],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_a756314d281f4d4848461f0c0f99f7d6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_f83bf698b8db0d843666c0bec08b6ea7 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_49e0429cd26a0d93bd226ca42cacc11d = $(`<div id="html_49e0429cd26a0d93bd226ca42cacc11d" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/315125.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_f83bf698b8db0d843666c0bec08b6ea7.setContent(html_49e0429cd26a0d93bd226ca42cacc11d);
+            
+        
+
+        marker_8ff0b470b15449302c87f8eb39c90394.bindPopup(popup_f83bf698b8db0d843666c0bec08b6ea7)
+        .openPopup();
+
+        
+    
+    
+                marker_8ff0b470b15449302c87f8eb39c90394.setIcon(div_icon_a756314d281f4d4848461f0c0f99f7d6);
+            
+    
+            var circle_marker_1477f5750e9b98718543d0fef086640c = L.circleMarker(
+                [38.87607733333333, -94.42715333333334],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_6e5af46deee59ece63523c25ada26702 = L.marker(
+                [38.87607733333333, -94.42715333333334],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_45b94d332b2ffe5c70c287cc18d41af3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_2f256ccdabb15b038fe1e2b7b074b861 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_501bbce9ebda7bd21e0b7091ee04a1f8 = $(`<div id="html_501bbce9ebda7bd21e0b7091ee04a1f8" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/54769.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_2f256ccdabb15b038fe1e2b7b074b861.setContent(html_501bbce9ebda7bd21e0b7091ee04a1f8);
+            
+        
+
+        marker_6e5af46deee59ece63523c25ada26702.bindPopup(popup_2f256ccdabb15b038fe1e2b7b074b861)
+        .openPopup();
+
+        
+    
+    
+                marker_6e5af46deee59ece63523c25ada26702.setIcon(div_icon_45b94d332b2ffe5c70c287cc18d41af3);
+            
+    
+            var circle_marker_27a9e3d4361fe295c100f1bffd7d8549 = L.circleMarker(
+                [39.257263, -94.45110555555556],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_37c22c751c1fb3ec480bf4306cd77368 = L.marker(
+                [39.257263, -94.45110555555556],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_b0e175656998e45bf0e5bb640e69edc7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e12\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_fbec6f79ba314dcfd60d137f6b6b3dd3 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_3225c3a15ac72e2b40bdbe4281fb9303 = $(`<div id="html_3225c3a15ac72e2b40bdbe4281fb9303" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/322294.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_fbec6f79ba314dcfd60d137f6b6b3dd3.setContent(html_3225c3a15ac72e2b40bdbe4281fb9303);
+            
+        
+
+        marker_37c22c751c1fb3ec480bf4306cd77368.bindPopup(popup_fbec6f79ba314dcfd60d137f6b6b3dd3)
+        .openPopup();
+
+        
+    
+    
+                marker_37c22c751c1fb3ec480bf4306cd77368.setIcon(div_icon_b0e175656998e45bf0e5bb640e69edc7);
+            
+    
+            var circle_marker_0c42fe9481f8e0942edf06baa76d7ffe = L.circleMarker(
+                [39.26277888888889, -94.61986666666667],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_0655b1ae268ddbb09b2ca60f98e0c28e = L.marker(
+                [39.26277888888889, -94.61986666666667],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_ded5b7a0a21fecaad8d4bfc3071fecc7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e07\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_f6dd4a5b65a9a8ed84fea6518d039a24 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_5976dcbbcd8d0fde5fc4bfdab5cef754 = $(`<div id="html_5976dcbbcd8d0fde5fc4bfdab5cef754" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/108528.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_f6dd4a5b65a9a8ed84fea6518d039a24.setContent(html_5976dcbbcd8d0fde5fc4bfdab5cef754);
+            
+        
+
+        marker_0655b1ae268ddbb09b2ca60f98e0c28e.bindPopup(popup_f6dd4a5b65a9a8ed84fea6518d039a24)
+        .openPopup();
+
+        
+    
+    
+                marker_0655b1ae268ddbb09b2ca60f98e0c28e.setIcon(div_icon_ded5b7a0a21fecaad8d4bfc3071fecc7);
+            
+    
+            var circle_marker_619aae81fa20350f4fe1da8f71a9d160 = L.circleMarker(
+                [38.80780144444444, -95.09081333333334],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_9b945720081d0b223c2e521861d23774 = L.marker(
+                [38.80780144444444, -95.09081333333334],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_dc12447881694e1c5e79fac95fe50b68 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e01\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_46221dc038ac49eac3f108bc3bfd1cc2 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_4ff2c980320bc3a70a79be1a7ad07681 = $(`<div id="html_4ff2c980320bc3a70a79be1a7ad07681" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/118309.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_46221dc038ac49eac3f108bc3bfd1cc2.setContent(html_4ff2c980320bc3a70a79be1a7ad07681);
+            
+        
+
+        marker_9b945720081d0b223c2e521861d23774.bindPopup(popup_46221dc038ac49eac3f108bc3bfd1cc2)
+        .openPopup();
+
+        
+    
+    
+                marker_9b945720081d0b223c2e521861d23774.setIcon(div_icon_dc12447881694e1c5e79fac95fe50b68);
+            
+    
+            var circle_marker_e85959a645f2a636f529547c90f5ac52 = L.circleMarker(
+                [39.087548444444444, -94.633736],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_591a1f6bbb45df2148dffa2cda4aa39a = L.marker(
+                [39.087548444444444, -94.633736],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_048bb45e8d50fd88aa84d126a280bf1e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_6069bf8d956e35dffecb2f640f995e27 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_3a55853eaa45b0302e25f83ba8cd37f0 = $(`<div id="html_3a55853eaa45b0302e25f83ba8cd37f0" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/128867.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_6069bf8d956e35dffecb2f640f995e27.setContent(html_3a55853eaa45b0302e25f83ba8cd37f0);
+            
+        
+
+        marker_591a1f6bbb45df2148dffa2cda4aa39a.bindPopup(popup_6069bf8d956e35dffecb2f640f995e27)
+        .openPopup();
+
+        
+    
+    
+                marker_591a1f6bbb45df2148dffa2cda4aa39a.setIcon(div_icon_048bb45e8d50fd88aa84d126a280bf1e);
+            
+    
+            var circle_marker_a5605fc3b2d841c65bd903b2f2d5dd6b = L.circleMarker(
+                [38.97519111111111, -95.267685],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_9ef5acf5a1c145f3dc3852769808556e = L.marker(
+                [38.97519111111111, -95.267685],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_5b4c6967389fbdeee97c2674a4b83fc8 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e03\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_a9039bfe4d973c7486dd08b8bf2231eb = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_e63f2090f585c53a8ff97f4d13d04d83 = $(`<div id="html_e63f2090f585c53a8ff97f4d13d04d83" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/131861.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_a9039bfe4d973c7486dd08b8bf2231eb.setContent(html_e63f2090f585c53a8ff97f4d13d04d83);
+            
+        
+
+        marker_9ef5acf5a1c145f3dc3852769808556e.bindPopup(popup_a9039bfe4d973c7486dd08b8bf2231eb)
+        .openPopup();
+
+        
+    
+    
+                marker_9ef5acf5a1c145f3dc3852769808556e.setIcon(div_icon_5b4c6967389fbdeee97c2674a4b83fc8);
+            
+    
+            var circle_marker_405610524f3487a50c7697e92dfa2f4d = L.circleMarker(
+                [39.28198622222222, -94.93621444444445],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_acbf11e85d7642b77bb8cf95c24881e6 = L.marker(
+                [39.28198622222222, -94.93621444444445],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_b02f4bfef284842e8030361248e90dfb = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e00\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_76727398e84cd2a4596c58fd55a054a4 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_361bfdb26cad20da451b51a3bd098885 = $(`<div id="html_361bfdb26cad20da451b51a3bd098885" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/163307.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_76727398e84cd2a4596c58fd55a054a4.setContent(html_361bfdb26cad20da451b51a3bd098885);
+            
+        
+
+        marker_acbf11e85d7642b77bb8cf95c24881e6.bindPopup(popup_76727398e84cd2a4596c58fd55a054a4)
+        .openPopup();
+
+        
+    
+    
+                marker_acbf11e85d7642b77bb8cf95c24881e6.setIcon(div_icon_b02f4bfef284842e8030361248e90dfb);
+            
+    
+            var circle_marker_c6adf882b4a6fb0a378a5cec88d44505 = L.circleMarker(
+                [39.018303, -94.64130333333334],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_5d9761ede6d664a57849386372357e95 = L.marker(
+                [39.018303, -94.64130333333334],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_9774da6842fbb1994bb7e49737143049 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_ff6757fe289a8a4fd3890bfb20d482f5 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_828d92e7171d59e477b5607eb5c45e09 = $(`<div id="html_828d92e7171d59e477b5607eb5c45e09" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/166783.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_ff6757fe289a8a4fd3890bfb20d482f5.setContent(html_828d92e7171d59e477b5607eb5c45e09);
+            
+        
+
+        marker_5d9761ede6d664a57849386372357e95.bindPopup(popup_ff6757fe289a8a4fd3890bfb20d482f5)
+        .openPopup();
+
+        
+    
+    
+                marker_5d9761ede6d664a57849386372357e95.setIcon(div_icon_9774da6842fbb1994bb7e49737143049);
+            
+    
+            var circle_marker_8286c8f0f564086a9e04dad74489f16a = L.circleMarker(
+                [39.07606222222222, -94.67724666666666],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_f6871864cdaaafe4888ffc8746e8da97 = L.marker(
+                [39.07606222222222, -94.67724666666666],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_04b824b60952346eaab7d57c5499a531 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_37e8cdaacfd4ed1f7c3e7a6f866c16e1 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_83d9365d3ab3e962a0cfc50d90b5921d = $(`<div id="html_83d9365d3ab3e962a0cfc50d90b5921d" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/181091.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_37e8cdaacfd4ed1f7c3e7a6f866c16e1.setContent(html_83d9365d3ab3e962a0cfc50d90b5921d);
+            
+        
+
+        marker_f6871864cdaaafe4888ffc8746e8da97.bindPopup(popup_37e8cdaacfd4ed1f7c3e7a6f866c16e1)
+        .openPopup();
+
+        
+    
+    
+                marker_f6871864cdaaafe4888ffc8746e8da97.setIcon(div_icon_04b824b60952346eaab7d57c5499a531);
+            
+    
+            var circle_marker_51c85ce1698c7ee239ace4e8465fdcae = L.circleMarker(
+                [39.11487888888889, -94.52892555555555],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_b7e12fb7c53d843a8c1752d928843707 = L.marker(
+                [39.11487888888889, -94.52892555555555],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_6e843c4cc5c37f889140d8c07287fc71 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e06\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_9896732fd6315394e1b894e4b5b9a395 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_3bf0e7ac652225d8d61c51e261b9b71a = $(`<div id="html_3bf0e7ac652225d8d61c51e261b9b71a" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/181197.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_9896732fd6315394e1b894e4b5b9a395.setContent(html_3bf0e7ac652225d8d61c51e261b9b71a);
+            
+        
+
+        marker_b7e12fb7c53d843a8c1752d928843707.bindPopup(popup_9896732fd6315394e1b894e4b5b9a395)
+        .openPopup();
+
+        
+    
+    
+                marker_b7e12fb7c53d843a8c1752d928843707.setIcon(div_icon_6e843c4cc5c37f889140d8c07287fc71);
+            
+    
+            var circle_marker_d9054856b98a4d583ead6cc3f10ef56c = L.circleMarker(
+                [39.05907222222222, -94.68445444444444],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_19c3bffc75896e43c758400324093357 = L.marker(
+                [39.05907222222222, -94.68445444444444],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_8210b0af551d1d1d119c46763c8f5d3d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e06\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_075e9e39b621ad2a39027de1f190003a = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_d1506ff43ffab90c4467311fc7c87975 = $(`<div id="html_d1506ff43ffab90c4467311fc7c87975" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/181201.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_075e9e39b621ad2a39027de1f190003a.setContent(html_d1506ff43ffab90c4467311fc7c87975);
+            
+        
+
+        marker_19c3bffc75896e43c758400324093357.bindPopup(popup_075e9e39b621ad2a39027de1f190003a)
+        .openPopup();
+
+        
+    
+    
+                marker_19c3bffc75896e43c758400324093357.setIcon(div_icon_8210b0af551d1d1d119c46763c8f5d3d);
+            
+    
+            var circle_marker_18a0c9d493f5daf007f5b4d14ea159ee = L.circleMarker(
+                [39.044846666666665, -94.64124733333334],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_df856a9823748aa0424da28c5160840e = L.marker(
+                [39.044846666666665, -94.64124733333334],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_3a65e978939f3a8eb2266ee2ab7ac2a9 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e02\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_0952309369724d84ac8b80175441ffb9 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_02451a2c99ef34dc93af0315c73f0914 = $(`<div id="html_02451a2c99ef34dc93af0315c73f0914" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/192429.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_0952309369724d84ac8b80175441ffb9.setContent(html_02451a2c99ef34dc93af0315c73f0914);
+            
+        
+
+        marker_df856a9823748aa0424da28c5160840e.bindPopup(popup_0952309369724d84ac8b80175441ffb9)
+        .openPopup();
+
+        
+    
+    
+                marker_df856a9823748aa0424da28c5160840e.setIcon(div_icon_3a65e978939f3a8eb2266ee2ab7ac2a9);
+            
+    
+            var circle_marker_bd3e1aa0e92da5de41655c88039b852e = L.circleMarker(
+                [39.050428555555555, -94.59098777777778],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_7223ad670754217c2827453f33d94296 = L.marker(
+                [39.050428555555555, -94.59098777777778],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_0ded2d338fa022289c527b02d4bcae8e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_9cc1ba168413d88e065a2c35798a4613 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_763bb2b32cd751f3d651e0b5a9c8d2d3 = $(`<div id="html_763bb2b32cd751f3d651e0b5a9c8d2d3" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/206833.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_9cc1ba168413d88e065a2c35798a4613.setContent(html_763bb2b32cd751f3d651e0b5a9c8d2d3);
+            
+        
+
+        marker_7223ad670754217c2827453f33d94296.bindPopup(popup_9cc1ba168413d88e065a2c35798a4613)
+        .openPopup();
+
+        
+    
+    
+                marker_7223ad670754217c2827453f33d94296.setIcon(div_icon_0ded2d338fa022289c527b02d4bcae8e);
+            
+    
+            var circle_marker_277bae0ae62b24857dfdf67af759cf80 = L.circleMarker(
+                [38.98073733333333, -94.63573444444444],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_69bb5a6df191ddef8a1f2cb65bc611b2 = L.marker(
+                [38.98073733333333, -94.63573444444444],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_d0ed956fcf958424ae467472d7200bbf = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e05\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_93c53b42343bad1563622c2657d772a9 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_a08a80bcd08d891a4cfa53584c6cec50 = $(`<div id="html_a08a80bcd08d891a4cfa53584c6cec50" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/222797.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_93c53b42343bad1563622c2657d772a9.setContent(html_a08a80bcd08d891a4cfa53584c6cec50);
+            
+        
+
+        marker_69bb5a6df191ddef8a1f2cb65bc611b2.bindPopup(popup_93c53b42343bad1563622c2657d772a9)
+        .openPopup();
+
+        
+    
+    
+                marker_69bb5a6df191ddef8a1f2cb65bc611b2.setIcon(div_icon_d0ed956fcf958424ae467472d7200bbf);
+            
+    
+            var circle_marker_60c59ec7da80fcef5552f534b4f01819 = L.circleMarker(
+                [38.833775555555555, -94.70363888888889],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_1812ef84489faf00b9bcf2dcf8780398 = L.marker(
+                [38.833775555555555, -94.70363888888889],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_0a34065c741ef4760b608f7d0210557f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e03\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_7cc1e1b7b1fb9357377c1bdd21cee4be = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_7af643aec3b790a02e3c7859e642b4ed = $(`<div id="html_7af643aec3b790a02e3c7859e642b4ed" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/243667.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_7cc1e1b7b1fb9357377c1bdd21cee4be.setContent(html_7af643aec3b790a02e3c7859e642b4ed);
+            
+        
+
+        marker_1812ef84489faf00b9bcf2dcf8780398.bindPopup(popup_7cc1e1b7b1fb9357377c1bdd21cee4be)
+        .openPopup();
+
+        
+    
+    
+                marker_1812ef84489faf00b9bcf2dcf8780398.setIcon(div_icon_0a34065c741ef4760b608f7d0210557f);
+            
+    
+            var circle_marker_0aa4d870f2df59d1f4cd267934ba6093 = L.circleMarker(
+                [39.04044288888889, -95.19143333333334],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_8b2f7e58a7e885d22648255e214b88fc = L.marker(
+                [39.04044288888889, -95.19143333333334],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_c85906257c9c6189311ab40255997554 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e00\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_743ed371be48e60c251c9b427a33a20c = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_a7ff0344698054a226b1ce32df3888ce = $(`<div id="html_a7ff0344698054a226b1ce32df3888ce" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/243893.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_743ed371be48e60c251c9b427a33a20c.setContent(html_a7ff0344698054a226b1ce32df3888ce);
+            
+        
+
+        marker_8b2f7e58a7e885d22648255e214b88fc.bindPopup(popup_743ed371be48e60c251c9b427a33a20c)
+        .openPopup();
+
+        
+    
+    
+                marker_8b2f7e58a7e885d22648255e214b88fc.setIcon(div_icon_c85906257c9c6189311ab40255997554);
+            
+    
+            var circle_marker_857b75063c7dcbfcc65a8fe54e1d84f3 = L.circleMarker(
+                [39.08034466666667, -94.55114666666667],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_1f63e2b95ed72601855a7248eb3e39f4 = L.marker(
+                [39.08034466666667, -94.55114666666667],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_b716229f9167276a6e6710c875300d0e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e07\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_376e268700ad22153e87d5abb6c3d859 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_2aa73e08eefb89bf902ab691fb929bef = $(`<div id="html_2aa73e08eefb89bf902ab691fb929bef" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/248535.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_376e268700ad22153e87d5abb6c3d859.setContent(html_2aa73e08eefb89bf902ab691fb929bef);
+            
+        
+
+        marker_1f63e2b95ed72601855a7248eb3e39f4.bindPopup(popup_376e268700ad22153e87d5abb6c3d859)
+        .openPopup();
+
+        
+    
+    
+                marker_1f63e2b95ed72601855a7248eb3e39f4.setIcon(div_icon_b716229f9167276a6e6710c875300d0e);
+            
+    
+            var circle_marker_1e089ab15c851c8c81d8daf71e796655 = L.circleMarker(
+                [38.97000522222222, -95.23549],
+                {"bubblingMouseEvents": true, "color": "fuchsia", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var marker_5f62619a636cb184faab5aeb9a384d25 = L.marker(
+                [38.97000522222222, -95.23549],
+                {
+}
+            ).addTo(feature_group_b08f573444a14a482fd260210e84ef60);
+        
+    
+            var div_icon_c3aff8447d6519d21693c5fd96edce68 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e02\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_0f1d6200432ec50edc2b6f44c9219b96 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_d9c2110483766b4bb781e3f218b0ac80 = $(`<div id="html_d9c2110483766b4bb781e3f218b0ac80" style="width: 100.0%; height: 100.0%;">   <img src="https://daverahn.github.io/test_container/store_figs_pa/258271.png" alt="Recent" width="400" height="250" border="2">       </div>`)[0];
+                popup_0f1d6200432ec50edc2b6f44c9219b96.setContent(html_d9c2110483766b4bb781e3f218b0ac80);
+            
+        
+
+        marker_5f62619a636cb184faab5aeb9a384d25.bindPopup(popup_0f1d6200432ec50edc2b6f44c9219b96)
+        .openPopup();
+
+        
+    
+    
+                marker_5f62619a636cb184faab5aeb9a384d25.setIcon(div_icon_c3aff8447d6519d21693c5fd96edce68);
+            
+    
+            feature_group_b08f573444a14a482fd260210e84ef60.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+        
+    
+            var feature_group_298de34691cb639621cfec9601f212ad = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_6456b7f31b1741c80a4dbe49338ae604 = L.circleMarker(
+                [38.8386, -94.7464],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var marker_2b144672822aea572e72b3d28635c495 = L.marker(
+                [38.8386, -94.7464],
+                {
+}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var div_icon_60bc6472c5096fdbeedf3795ac73fb17 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e11\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_5806147274fd0e844ef7c7dd3e1beb06 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_1b514a14163ce16618247dc0f5075a7c = $(`<div id="html_1b514a14163ce16618247dc0f5075a7c" style="width: 100.0%; height: 100.0%;">     <img src="https://daverahn.github.io/test_container/store_figs_epa/200910010.png" alt="Recent" width="400" height="250" border="2">         </div>`)[0];
+                popup_5806147274fd0e844ef7c7dd3e1beb06.setContent(html_1b514a14163ce16618247dc0f5075a7c);
+            
+        
+
+        marker_2b144672822aea572e72b3d28635c495.bindPopup(popup_5806147274fd0e844ef7c7dd3e1beb06)
+        .openPopup();
+
+        
+    
+    
+                marker_2b144672822aea572e72b3d28635c495.setIcon(div_icon_60bc6472c5096fdbeedf3795ac73fb17);
+            
+    
+            var circle_marker_c3f70854c245cf57fd952376d0887730 = L.circleMarker(
+                [38.75961, -94.57983],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var marker_7fd68f4ceffe2e1fdc2517790fc63b54 = L.marker(
+                [38.75961, -94.57983],
+                {
+}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var div_icon_74bf7cf13f788bc5453ee985c6af58a3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e08\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_31d6a1e9652657ff9f04a6d1d6463c2a = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_e0d628a9db542a6cfe44acee6826932a = $(`<div id="html_e0d628a9db542a6cfe44acee6826932a" style="width: 100.0%; height: 100.0%;">     <img src="https://daverahn.github.io/test_container/store_figs_epa/290370003.png" alt="Recent" width="400" height="250" border="2">         </div>`)[0];
+                popup_31d6a1e9652657ff9f04a6d1d6463c2a.setContent(html_e0d628a9db542a6cfe44acee6826932a);
+            
+        
+
+        marker_7fd68f4ceffe2e1fdc2517790fc63b54.bindPopup(popup_31d6a1e9652657ff9f04a6d1d6463c2a)
+        .openPopup();
+
+        
+    
+    
+                marker_7fd68f4ceffe2e1fdc2517790fc63b54.setIcon(div_icon_74bf7cf13f788bc5453ee985c6af58a3);
+            
+    
+            var circle_marker_40fe34a0decc1f4cc0901997b0da8f53 = L.circleMarker(
+                [38.94079, -94.5785],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff54ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var marker_e982a5e2414c4316809be619c7c4556d = L.marker(
+                [38.94079, -94.5785],
+                {
+}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var div_icon_6b5a7e72fe282cbfd6d7d052830181de = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e10\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_158caee5de1761fba60f9bb2574a3385 = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_686bca3eebcbe13dcb1c6fa091d5f606 = $(`<div id="html_686bca3eebcbe13dcb1c6fa091d5f606" style="width: 100.0%; height: 100.0%;">     <img src="https://daverahn.github.io/test_container/store_figs_epa/840290950043.png" alt="Recent" width="400" height="250" border="2">         </div>`)[0];
+                popup_158caee5de1761fba60f9bb2574a3385.setContent(html_686bca3eebcbe13dcb1c6fa091d5f606);
+            
+        
+
+        marker_e982a5e2414c4316809be619c7c4556d.bindPopup(popup_158caee5de1761fba60f9bb2574a3385)
+        .openPopup();
+
+        
+    
+    
+                marker_e982a5e2414c4316809be619c7c4556d.setIcon(div_icon_6b5a7e72fe282cbfd6d7d052830181de);
+            
+    
+            var circle_marker_14d5c620acd0f975be214c027ebd82e8 = L.circleMarker(
+                [39.10465, -94.57055],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var marker_8afc4fea3f80bef01de2e14cc7bb7598 = L.marker(
+                [39.10465, -94.57055],
+                {
+}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var div_icon_12aca7f147b47e3f3f40a3ba07553661 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e08\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_5cbd54b1124f194b389d19ce5c0cc0df = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_724b72a5f22f854782f98b966fdec47b = $(`<div id="html_724b72a5f22f854782f98b966fdec47b" style="width: 100.0%; height: 100.0%;">     <img src="https://daverahn.github.io/test_container/store_figs_epa/290950034.png" alt="Recent" width="400" height="250" border="2">         </div>`)[0];
+                popup_5cbd54b1124f194b389d19ce5c0cc0df.setContent(html_724b72a5f22f854782f98b966fdec47b);
+            
+        
+
+        marker_8afc4fea3f80bef01de2e14cc7bb7598.bindPopup(popup_5cbd54b1124f194b389d19ce5c0cc0df)
+        .openPopup();
+
+        
+    
+    
+                marker_8afc4fea3f80bef01de2e14cc7bb7598.setIcon(div_icon_12aca7f147b47e3f3f40a3ba07553661);
+            
+    
+            var circle_marker_f46f5350347c4393090db14639a3554b = L.circleMarker(
+                [39.303056, -94.376389],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#68ff42ff", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 5}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var marker_6aba3a9deee3dc916eddebb57868dfb8 = L.marker(
+                [39.303056, -94.376389],
+                {
+}
+            ).addTo(feature_group_298de34691cb639621cfec9601f212ad);
+        
+    
+            var div_icon_266cedf4de96c73690aca089797dbd77 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16pt;font-weight:bold;color:black\"\u003e07\u003c/div\u003e",
+  "iconAnchor": [12, 14],
+  "className": "empty",
+});
+        
+    
+        var popup_08f2f40f141b9600c446677f0395039a = L.popup({
+  "maxWidth": "100%",
+  "autoClose": false,
+  "closeOnClick": false,
+});
+
+        
+            
+                var html_ae7210be77be4f100b4b50563521c68b = $(`<div id="html_ae7210be77be4f100b4b50563521c68b" style="width: 100.0%; height: 100.0%;">     <img src="https://daverahn.github.io/test_container/store_figs_epa/290470005.png" alt="Recent" width="400" height="250" border="2">         </div>`)[0];
+                popup_08f2f40f141b9600c446677f0395039a.setContent(html_ae7210be77be4f100b4b50563521c68b);
+            
+        
+
+        marker_6aba3a9deee3dc916eddebb57868dfb8.bindPopup(popup_08f2f40f141b9600c446677f0395039a)
+        .openPopup();
+
+        
+    
+    
+                marker_6aba3a9deee3dc916eddebb57868dfb8.setIcon(div_icon_266cedf4de96c73690aca089797dbd77);
+            
+    
+            feature_group_298de34691cb639621cfec9601f212ad.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+        
+    
+            var feature_group_67de5e737a92c9666bbe001a14988fa1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var layer_control_567dfe324581173ebba2d57f5b2b920c_layers = {
+                base_layers : {
+                    "esriworldimagery" : tile_layer_44888f343f3f4179c6286b6916c5d920,
+                    "openstreetmap" : tile_layer_b92b3aeb7ceebb3973ac41a471dd920d,
+                },
+                overlays :  {
+                    "Sensor PMS-5003 PM2.5" : feature_group_dfd58c17172ff0046af7cafa110b3a67,
+                    "Sensor PMS-6003 PM2.5" : feature_group_b08f573444a14a482fd260210e84ef60,
+                    "EPA PM2.5" : feature_group_298de34691cb639621cfec9601f212ad,
+                    "Temperature" : feature_group_67de5e737a92c9666bbe001a14988fa1,
+                },
+            };
+            let layer_control_567dfe324581173ebba2d57f5b2b920c = L.control.layers(
+                layer_control_567dfe324581173ebba2d57f5b2b920c_layers.base_layers,
+                layer_control_567dfe324581173ebba2d57f5b2b920c_layers.overlays,
+                {
+  "position": "topleft",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+
+        
+    
+    var color_map_70bbce1b211af67197c59a5c4a5a82f8 = {};
+
+    
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.color = d3.scale.threshold()
+              .domain([0.0, 1.002004008016032, 2.004008016032064, 3.006012024048096, 4.008016032064128, 5.01002004008016, 6.012024048096192, 7.014028056112225, 8.016032064128256, 9.01803607214429, 10.02004008016032, 11.022044088176353, 12.024048096192384, 13.026052104208416, 14.02805611222445, 15.030060120240481, 16.03206412825651, 17.034068136272545, 18.03607214428858, 19.03807615230461, 20.04008016032064, 21.04208416833667, 22.044088176352705, 23.04609218436874, 24.04809619238477, 25.050100200400802, 26.052104208416832, 27.054108216432866, 28.0561122244489, 29.05811623246493, 30.060120240480963, 31.062124248496993, 32.06412825651302, 33.06613226452906, 34.06813627254509, 35.07014028056112, 36.07214428857716, 37.07414829659319, 38.07615230460922, 39.078156312625254, 40.08016032064128, 41.08216432865731, 42.08416833667334, 43.08617234468938, 44.08817635270541, 45.09018036072144, 46.09218436873748, 47.09418837675351, 48.09619238476954, 49.098196392785574, 50.100200400801604, 51.102204408817634, 52.104208416833664, 53.1062124248497, 54.10821643286573, 55.11022044088176, 56.1122244488978, 57.11422845691383, 58.11623246492986, 59.11823647294589, 60.120240480961925, 61.122244488977955, 62.124248496993985, 63.12625250501002, 64.12825651302605, 65.13026052104209, 66.13226452905812, 67.13426853707415, 68.13627254509018, 69.13827655310621, 70.14028056112224, 71.14228456913828, 72.14428857715431, 73.14629258517034, 74.14829659318637, 75.1503006012024, 76.15230460921843, 77.15430861723446, 78.15631262525051, 79.15831663326654, 80.16032064128257, 81.1623246492986, 82.16432865731463, 83.16633266533066, 84.16833667334669, 85.17034068136273, 86.17234468937876, 87.17434869739479, 88.17635270541082, 89.17835671342685, 90.18036072144288, 91.18236472945891, 92.18436873747495, 93.18637274549098, 94.18837675350701, 95.19038076152304, 96.19238476953907, 97.1943887775551, 98.19639278557115, 99.19839679358718, 100.20040080160321, 101.20240480961924, 102.20440881763527, 103.2064128256513, 104.20841683366733, 105.21042084168337, 106.2124248496994, 107.21442885771543, 108.21643286573146, 109.21843687374749, 110.22044088176352, 111.22244488977955, 112.2244488977956, 113.22645290581163, 114.22845691382766, 115.23046092184369, 116.23246492985972, 117.23446893787575, 118.23647294589178, 119.23847695390782, 120.24048096192385, 121.24248496993988, 122.24448897795591, 123.24649298597194, 124.24849699398797, 125.25050100200401, 126.25250501002004, 127.25450901803607, 128.2565130260521, 129.25851703406815, 130.26052104208418, 131.2625250501002, 132.26452905811624, 133.26653306613227, 134.2685370741483, 135.27054108216433, 136.27254509018036, 137.2745490981964, 138.27655310621242, 139.27855711422845, 140.28056112224448, 141.2825651302605, 142.28456913827657, 143.2865731462926, 144.28857715430863, 145.29058116232466, 146.2925851703407, 147.29458917835672, 148.29659318637275, 149.29859719438878, 150.3006012024048, 151.30260521042084, 152.30460921843687, 153.3066132264529, 154.30861723446893, 155.31062124248496, 156.31262525050101, 157.31462925851704, 158.31663326653307, 159.3186372745491, 160.32064128256513, 161.32264529058116, 162.3246492985972, 163.32665330661322, 164.32865731462925, 165.33066132264528, 166.3326653306613, 167.33466933867734, 168.33667334669337, 169.33867735470943, 170.34068136272546, 171.3426853707415, 172.34468937875752, 173.34669338677355, 174.34869739478958, 175.3507014028056, 176.35270541082164, 177.35470941883767, 178.3567134268537, 179.35871743486973, 180.36072144288576, 181.3627254509018, 182.36472945891782, 183.36673346693388, 184.3687374749499, 185.37074148296594, 186.37274549098197, 187.374749498998, 188.37675350701403, 189.37875751503006, 190.3807615230461, 191.38276553106212, 192.38476953907815, 193.38677354709418, 194.3887775551102, 195.39078156312624, 196.3927855711423, 197.39478957915833, 198.39679358717436, 199.3987975951904, 200.40080160320642, 201.40280561122245, 202.40480961923848, 203.4068136272545, 204.40881763527054, 205.41082164328657, 206.4128256513026, 207.41482965931863, 208.41683366733466, 209.4188376753507, 210.42084168336675, 211.42284569138278, 212.4248496993988, 213.42685370741484, 214.42885771543087, 215.4308617234469, 216.43286573146293, 217.43486973947896, 218.43687374749499, 219.43887775551102, 220.44088176352705, 221.44288577154308, 222.4448897795591, 223.44689378757516, 224.4488977955912, 225.45090180360722, 226.45290581162325, 227.45490981963928, 228.4569138276553, 229.45891783567134, 230.46092184368737, 231.4629258517034, 232.46492985971943, 233.46693386773546, 234.4689378757515, 235.47094188376752, 236.47294589178355, 237.4749498997996, 238.47695390781564, 239.47895791583167, 240.4809619238477, 241.48296593186373, 242.48496993987976, 243.4869739478958, 244.48897795591182, 245.49098196392785, 246.49298597194388, 247.4949899799599, 248.49699398797594, 249.49899799599197, 250.50100200400803, 251.50300601202406, 252.5050100200401, 253.50701402805612, 254.50901803607215, 255.51102204408818, 256.5130260521042, 257.51503006012024, 258.5170340681363, 259.5190380761523, 260.52104208416836, 261.52304609218436, 262.5250501002004, 263.5270541082164, 264.5290581162325, 265.5310621242485, 266.53306613226454, 267.53507014028054, 268.5370741482966, 269.5390781563126, 270.54108216432866, 271.5430861723447, 272.5450901803607, 273.5470941883768, 274.5490981963928, 275.55110220440883, 276.55310621242484, 277.5551102204409, 278.5571142284569, 279.55911823647295, 280.56112224448896, 281.563126252505, 282.565130260521, 283.5671342685371, 284.56913827655313, 285.57114228456913, 286.5731462925852, 287.5751503006012, 288.57715430861725, 289.57915831663325, 290.5811623246493, 291.5831663326653, 292.5851703406814, 293.5871743486974, 294.58917835671343, 295.59118236472943, 296.5931863727455, 297.59519038076155, 298.59719438877755, 299.5991983967936, 300.6012024048096, 301.60320641282567, 302.6052104208417, 303.60721442885773, 304.60921843687373, 305.6112224448898, 306.6132264529058, 307.61523046092185, 308.61723446893785, 309.6192384769539, 310.6212424849699, 311.62324649298597, 312.62525050100203, 313.62725450901803, 314.6292585170341, 315.6312625250501, 316.63326653306615, 317.63527054108215, 318.6372745490982, 319.6392785571142, 320.64128256513027, 321.64328657314627, 322.6452905811623, 323.64729458917833, 324.6492985971944, 325.65130260521045, 326.65330661322645, 327.6553106212425, 328.6573146292585, 329.65931863727457, 330.66132264529057, 331.6633266533066, 332.6653306613226, 333.6673346693387, 334.6693386773547, 335.67134268537075, 336.67334669338675, 337.6753507014028, 338.67735470941886, 339.67935871743487, 340.6813627254509, 341.6833667334669, 342.685370741483, 343.687374749499, 344.68937875751504, 345.69138276553105, 346.6933867735471, 347.6953907815631, 348.69739478957916, 349.69939879759517, 350.7014028056112, 351.7034068136273, 352.7054108216433, 353.70741482965934, 354.70941883767534, 355.7114228456914, 356.7134268537074, 357.71543086172346, 358.71743486973946, 359.7194388777555, 360.7214428857715, 361.7234468937876, 362.7254509018036, 363.72745490981964, 364.72945891783564, 365.7314629258517, 366.73346693386776, 367.73547094188376, 368.7374749498998, 369.7394789579158, 370.7414829659319, 371.7434869739479, 372.74549098196394, 373.74749498997994, 374.749498997996, 375.751503006012, 376.75350701402806, 377.75551102204406, 378.7575150300601, 379.7595190380762, 380.7615230460922, 381.76352705410824, 382.76553106212424, 383.7675350701403, 384.7695390781563, 385.77154308617236, 386.77354709418836, 387.7755511022044, 388.7775551102204, 389.7795591182365, 390.7815631262525, 391.78356713426854, 392.7855711422846, 393.7875751503006, 394.78957915831666, 395.79158316633266, 396.7935871743487, 397.7955911823647, 398.7975951903808, 399.7995991983968, 400.80160320641284, 401.80360721442884, 402.8056112224449, 403.8076152304609, 404.80961923847696, 405.811623246493, 406.813627254509, 407.8156312625251, 408.8176352705411, 409.81963927855713, 410.82164328657313, 411.8236472945892, 412.8256513026052, 413.82765531062125, 414.82965931863725, 415.8316633266533, 416.8336673346693, 417.8356713426854, 418.8376753507014, 419.83967935871743, 420.8416833667335, 421.8436873747495, 422.84569138276555, 423.84769539078155, 424.8496993987976, 425.8517034068136, 426.85370741482967, 427.8557114228457, 428.85771543086173, 429.85971943887773, 430.8617234468938, 431.8637274549098, 432.86573146292585, 433.8677354709419, 434.8697394789579, 435.87174348697397, 436.87374749498997, 437.87575150300603, 438.87775551102203, 439.8797595190381, 440.8817635270541, 441.88376753507015, 442.88577154308615, 443.8877755511022, 444.8897795591182, 445.89178356713427, 446.8937875751503, 447.89579158316633, 448.8977955911824, 449.8997995991984, 450.90180360721445, 451.90380761523045, 452.9058116232465, 453.9078156312625, 454.90981963927857, 455.91182364729457, 456.9138276553106, 457.9158316633266, 458.9178356713427, 459.91983967935874, 460.92184368737475, 461.9238476953908, 462.9258517034068, 463.92785571142286, 464.92985971943887, 465.9318637274549, 466.9338677354709, 467.935871743487, 468.937875751503, 469.93987975951904, 470.94188376753505, 471.9438877755511, 472.9458917835671, 473.94789579158316, 474.9498997995992, 475.9519038076152, 476.9539078156313, 477.9559118236473, 478.95791583166334, 479.95991983967934, 480.9619238476954, 481.9639278557114, 482.96593186372746, 483.96793587174346, 484.9699398797595, 485.9719438877755, 486.9739478957916, 487.97595190380764, 488.97795591182364, 489.9799599198397, 490.9819639278557, 491.98396793587176, 492.98597194388776, 493.9879759519038, 494.9899799599198, 495.9919839679359, 496.9939879759519, 497.99599198396794, 498.99799599198394, 500.0])
+              .range(['#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#68ff42ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ffff54ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ef8432ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#ea3323ff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#8c1a4bff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff', '#721324ff']);
+    
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.x = d3.scale.linear()
+              .domain([0.0, 500.0])
+              .range([0, 450 - 50]);
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.legend = L.control({position: 'topright'});
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.legend.addTo(map_600ddddcef8698c126b852f2e5ca1cbe);
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.xAxis = d3.svg.axis()
+        .scale(color_map_70bbce1b211af67197c59a5c4a5a82f8.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0, 9, 35, 55, 150, 250, 300, 350, 400, 500]);
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.g = color_map_70bbce1b211af67197c59a5c4a5a82f8.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.g.selectAll("rect")
+        .data(color_map_70bbce1b211af67197c59a5c4a5a82f8.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_70bbce1b211af67197c59a5c4a5a82f8.x(color_map_70bbce1b211af67197c59a5c4a5a82f8.color.domain()[i - 1]) : color_map_70bbce1b211af67197c59a5c4a5a82f8.x.range()[0],
+            x1: i < color_map_70bbce1b211af67197c59a5c4a5a82f8.color.domain().length ? color_map_70bbce1b211af67197c59a5c4a5a82f8.x(color_map_70bbce1b211af67197c59a5c4a5a82f8.color.domain()[i]) : color_map_70bbce1b211af67197c59a5c4a5a82f8.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_70bbce1b211af67197c59a5c4a5a82f8.g.call(color_map_70bbce1b211af67197c59a5c4a5a82f8.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("PM2.5 Color Scale");
+</script>
+</html>
